@@ -1,0 +1,75 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+float calcularMedia(float n1, float n2, float n3) {
+    float media;
+    media = (n1 + n2 + n3) / 3.0;
+    return media;
+}
+
+int main() {
+    const int MAX_ALUNOS = 5;
+    string nomes[MAX_ALUNOS];
+    float notas1[MAX_ALUNOS], notas2[MAX_ALUNOS], notas3[MAX_ALUNOS];
+    float medias[MAX_ALUNOS];
+    string situacoes[MAX_ALUNOS];
+
+    int qtdAlunos;
+
+    cout << "Informe quantos alunos deseja cadastrar (máximo de 5) ";
+    cin >> qtdAlunos;
+
+    if (qtdAlunos > MAX_ALUNOS) {
+        qtdAlunos = MAX_ALUNOS; 
+    }
+
+    for (int i = 0; i < qtdAlunos; i++) {
+        cout << "\n--- Aluno " << i + 1 << " ---\n";
+        cout << "Nome: ";
+        cin >> nomes[i]; 
+
+        cout << "Primeira nota: ";
+        cin >> notas1[i];
+        cout << "Segunda nota: ";
+        cin >> notas2[i];
+        cout << "Terceira nota: ";
+        cin >> notas3[i];
+
+        medias[i] = calcularMedia(notas1[i], notas2[i], notas3[i]);
+        medias[i] = (int)(medias[i] * 10) / 10.0;
+
+        if (medias[i] >= 7.0) {
+            situacoes[i] = "Aprovado";
+        } else {
+            situacoes[i] = "Reprovado";
+        }
+    }
+
+    cout << "\n-----------------------------------------------\n";
+    cout << "Nome\t\tN1\tN2\tN3\tMédia\tSituação\n";
+    cout << "-----------------------------------------------\n";
+
+    float maiorMedia = 0.0;
+    string melhorAluno;
+
+    for (int i = 0; i < qtdAlunos; i++) {
+        cout << nomes[i] << "\t\t" 
+             << notas1[i] << "\t" 
+             << notas2[i] << "\t" 
+             << notas3[i] << "\t" 
+             << medias[i] << "\t" 
+             << situacoes[i] << endl;
+
+        if (medias[i] > maiorMedia) {
+            maiorMedia = medias[i];
+            melhorAluno = nomes[i];
+        }
+    }
+
+    cout << "-----------------------------------------------\n";
+    cout << "Aluno com a maior media: " << melhorAluno 
+         << " (" << maiorMedia << ")" << endl;
+
+    return 0;
+}
